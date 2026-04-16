@@ -19,6 +19,27 @@ Ouvert sur le port **3004** par défaut.
 - Build : `npm run build`
 - La page d’accueil `/` redirige vers `/mobile-carwash`.
 
+## Publier sur GitHub (dépôt dédié à ce projet)
+
+Ce dossier est un **dépôt Git autonome** (le template master est ignoré à la racine du monorepo).
+
+1. Connecte la CLI GitHub si besoin : `gh auth login -h github.com`
+2. Depuis ce dossier :
+
+```bash
+cd mon-mobile-carwash
+gh repo create mon-mobile-carwash --public --source=. --remote=origin --push
+```
+
+Autre nom de dépôt : remplace `mon-mobile-carwash` par le nom voulu.
+
+**Sans `gh`** : crée un dépôt vide sur GitHub, puis :
+
+```bash
+git remote add origin https://github.com/TON_COMPTE/mon-mobile-carwash.git
+git push -u origin main
+```
+
 ## Contenu
 
 - `app/mobile-carwash/` — pages et layout du site
