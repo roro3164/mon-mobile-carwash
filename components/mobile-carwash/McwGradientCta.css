@@ -1,0 +1,30 @@
+/* Dégradé bleu → vert — importé par McwGradientCta (ne dépend pas d’un parent data-mcw-brand) */
+.mcw-gradient-btn-fill {
+  background: linear-gradient(
+    125deg,
+    #334f7a 0%,
+    #466ea9 22%,
+    #5d90a8 45%,
+    #85c28b 72%,
+    #466ea9 100%
+  );
+  background-size: 260% 260%;
+  animation: mcw-gradient-btn-flow 8s ease-in-out infinite;
+}
+
+@keyframes mcw-gradient-btn-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcw-gradient-btn-fill {
+    animation: none;
+    background-position: 40% 50%;
+  }
+}

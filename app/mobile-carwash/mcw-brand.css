@@ -1,0 +1,160 @@
+/*
+ * Typo Mobile CarWash : Inter (--font-mcw) pour tout le texte et les titres.
+ */
+[data-mcw-brand],
+[data-mcw-brand] p,
+[data-mcw-brand] li,
+[data-mcw-brand] td,
+[data-mcw-brand] th,
+[data-mcw-brand] label,
+[data-mcw-brand] input,
+[data-mcw-brand] textarea,
+[data-mcw-brand] button,
+[data-mcw-brand] select,
+[data-mcw-brand] a,
+[data-mcw-brand] dt,
+[data-mcw-brand] dd,
+[data-mcw-brand] blockquote {
+  font-family: var(--font-mcw), system-ui, sans-serif;
+}
+
+/*
+ * Corps de texte homogène 16px (1rem) — évite les écarts text-sm / sm:text-lg entre pages.
+ */
+[data-mcw-brand] p,
+[data-mcw-brand] li,
+[data-mcw-brand] blockquote,
+[data-mcw-brand] dd,
+[data-mcw-brand] td,
+[data-mcw-brand] th {
+  font-size: 1rem !important;
+  line-height: 1.65;
+}
+
+[data-mcw-brand] p.text-xs,
+[data-mcw-brand] .text-xs {
+  font-size: 0.75rem !important;
+  line-height: 1rem !important;
+}
+
+[data-mcw-brand] .font-body {
+  font-family: var(--font-mcw), system-ui, sans-serif;
+}
+
+[data-mcw-brand] .font-heading {
+  font-family: var(--font-mcw), system-ui, sans-serif;
+  font-weight: 700;
+}
+
+[data-mcw-brand] h1,
+[data-mcw-brand] h2,
+[data-mcw-brand] h3,
+[data-mcw-brand] h4,
+[data-mcw-brand] h5,
+[data-mcw-brand] h6,
+[data-mcw-brand] .mcw-heading {
+  font-family: var(--font-mcw), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+[data-mcw-brand] h1,
+[data-mcw-brand] h2 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/* Titres de section (landing, prestations, blocs type « section ») : 36px = 2.25rem (text-4xl) */
+[data-mcw-brand] .mcw-section-title {
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+[data-mcw-brand] {
+  --mcw-blue: #466ea9;
+  --mcw-blue-hover: #6b8cc4;
+  --mcw-blue-muted: #5c7eb5;
+  --mcw-green: #85c28b;
+  --mcw-green-hover: #9dd1a3;
+  --mcw-bg: #020203;
+  --mcw-bg-elevated: #12141a;
+}
+
+/*
+ * Fondu latéral avis : vrai masque alpha (pas des bandes noires par-dessus).
+ * Zone claire = visible ; ramps sur ~12–14 % pour un fondu large et progressif.
+ */
+.mcw-reviews-fade-x {
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #fff 14%,
+    #fff 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #fff 14%,
+    #fff 86%,
+    transparent 100%
+  );
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+@media (min-width: 640px) {
+  .mcw-reviews-fade-x {
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #fff 9%,
+      #fff 91%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #fff 9%,
+      #fff 91%,
+      transparent 100%
+    );
+  }
+}
+
+/* Bandeau avis : défilement infini (pause au survol) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mcw-reviews-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .mcw-reviews-ticker {
+    animation: mcw-reviews-marquee 42s linear infinite;
+    will-change: transform;
+  }
+
+  .mcw-reviews-ticker:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Dégradé CTA : styles dans components/mobile-carwash/McwGradientCta.css (import du composant) */
+
+/* Renfort titres = même Inter que le corps */
+[data-mcw-brand] h1,
+[data-mcw-brand] h2,
+[data-mcw-brand] h3,
+[data-mcw-brand] h4,
+[data-mcw-brand] h5,
+[data-mcw-brand] h6,
+[data-mcw-brand] .mcw-heading,
+[data-mcw-brand] .font-heading {
+  font-family: var(--font-mcw), system-ui, sans-serif !important;
+}
